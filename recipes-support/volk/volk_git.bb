@@ -21,14 +21,12 @@ PV = "3.3.0+git"
 SRC_URI = "git://github.com/gnuradio/volk.git;branch=main;protocol=https;name=volk \
            git://github.com/google/cpu_features.git;branch=main;protocol=https;name=cpu-features;destsuffix=${BP}/cpu_features \
            file://0001-Do-not-compile-compiler-flags-into-volk.-This-leaks-.patch \
-           file://0002-neon-Return-Inf-from-_vsqrtq_f32-for-Inf-input.patch \
-           file://0003-magnitude_32f-Refine-the-NEON-square-root.patch \
            file://run-ptest \
           "
 SRC_URI:append:ettus-e300 = " file://volk_config"
 SRC_URI:append:zynqmp-zcu104-sdt-full = " file://volk_config"
 
-SRCREV_volk = "453f289d93c641f53e1b139aef3373b089abe007"
+SRCREV_volk = "a22b6deb6af4425156b8f882c53fa907cd4a8fe4"
 # v0.11.0, the version upstream volk fetches with FetchContent
 SRCREV_cpu-features = "81d13c49649f0714dd41fb56bb246398b6584085"
 SRCREV_FORMAT = "volk"
