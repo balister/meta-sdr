@@ -30,14 +30,6 @@ EXTRA_OECMAKE = "-DENABLE_TESTING=${@bb.utils.contains('DISTRO_FEATURES', 'ptest
 require gnuradio4-jobs.inc
 EXTRA_OECMAKE += "-DGR_BUILD_PARALLEL_LEVEL=${@gr4_jobs(d, 8)}"
 
-# gr::kCacheLine falls back to std::hardware_destructive_interference_size,
-# which GCC reports as 32 on riscv64. The default allocator then only gives
-# 32-byte alignment, but the FFT code and qa_MemoryAllocators/qa_buffer
-# require 64 (and the U54 cores have 64-byte cache lines). The value is
-# exported as an INTERFACE define to consumers of the CMake package, and in
-# gnuradio4.pc's Cflags for pkg-config consumers (gnuradio4-studio-blocks).
-EXTRA_OECMAKE:append:riscv64 = " -DGR_CACHE_LINE_SIZE=64"
-
 CXXFLAGS += " -Wno-psabi"
 
 RDEPENDS:${PN}-dev += "magic-enum-dev vir-simd-dev"
