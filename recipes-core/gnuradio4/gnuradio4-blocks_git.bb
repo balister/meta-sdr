@@ -18,7 +18,7 @@ SRC_URI = "git://github.com/gnuradio/gnuradio4-blocks.git;protocol=https;branch=
 
 # Modify these as desired
 PV = "1.0+git"
-SRCREV = "c229e06c1566e5ef1fe11857b1308dfb3b5c973e"
+SRCREV = "35946304b6587c0649989085251a46ed77e05d5f"
 
 # NOTE: unable to map the following CMake package dependencies: ut SoapySDR httplib gnuradio4 GnuRadioBlockLib
 inherit cmake pkgconfig ptest
