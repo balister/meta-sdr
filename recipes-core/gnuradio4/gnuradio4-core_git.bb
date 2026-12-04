@@ -2,7 +2,6 @@ LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=b2d3fb84bc5ba2e8e9f06a3100f1e458"
 
 SRC_URI = "git://github.com/gnuradio/gnuradio4-core.git;protocol=https;branch=main \
-           file://0001-Fix-qa-test-for-case-when-buffer-is-larger-than-requ.patch \
            file://0002-qa_SchedulerLifecycle-build-without-the-cross-object.patch \
            file://run-ptest \
            "
@@ -10,7 +9,7 @@ SRC_URI = "git://github.com/gnuradio/gnuradio4-core.git;protocol=https;branch=ma
 
 # Modify these as desired
 PV = "1.0+git"
-SRCREV = "f287f360a420b65796d6a7ed1b4273e6a8d17755"
+SRCREV = "4cdc8ed8abfe55ca59600ecc25d3e97d75a3a884"
 
 # NOTE: unable to map the following CMake package dependencies: TBB ut httplib Python3
 inherit cmake pkgconfig ptest
@@ -31,6 +30,12 @@ require gnuradio4-jobs.inc
 EXTRA_OECMAKE += "-DGR_BUILD_PARALLEL_LEVEL=${@gr4_jobs(d, 8)}"
 
 CXXFLAGS += " -Wno-psabi"
+
+# gnuradio4Targets.cmake exports rungraph, grinfo and graphdoc as imported
+# targets (upstream 24db3f6) and checks that their files exist, so
+# find_package(gnuradio4) in blocks and control-plane fails unless the
+# programs are in the recipe-sysroot. Nothing runs them at build time.
+SYSROOT_DIRS:append:class-target = " ${bindir}"
 
 RDEPENDS:${PN}-dev += "magic-enum-dev vir-simd-dev"
 
