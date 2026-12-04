@@ -9,7 +9,6 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=b2d3fb84bc5ba2e8e9f06a3100f1e458"
 
 SRC_URI = "git://github.com/gnuradio/gnuradio4-blocks.git;protocol=https;branch=main \
            file://0001-sdr-the-Soapy-tests-read-their-module-directory-and-.patch \
-           file://0002-Atan2-bound-the-tail-copies-by-the-vector-width.patch \
            file://0003-Unary-bound-the-tail-copy-by-the-vector-width.patch \
            file://0004-sdr-a-hardware-run-of-qa_SoapyIntegration-needs-the-.patch \
            file://run-ptest \
@@ -18,7 +17,7 @@ SRC_URI = "git://github.com/gnuradio/gnuradio4-blocks.git;protocol=https;branch=
 
 # Modify these as desired
 PV = "1.0+git"
-SRCREV = "35946304b6587c0649989085251a46ed77e05d5f"
+SRCREV = "4099d7acca49236d06909f9ffd3da3004a90d70f"
 
 # NOTE: unable to map the following CMake package dependencies: ut SoapySDR httplib gnuradio4 GnuRadioBlockLib
 inherit cmake pkgconfig ptest
