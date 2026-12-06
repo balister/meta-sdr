@@ -3,6 +3,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=b2d3fb84bc5ba2e8e9f06a3100f1e458"
 
 SRC_URI = "git://github.com/gnuradio/gnuradio4-core.git;protocol=https;branch=main \
            file://0002-qa_SchedulerLifecycle-build-without-the-cross-object.patch \
+           file://0003-cmake-export-the-programs-in-a-tools-component.patch \
            file://run-ptest \
            "
 
@@ -30,12 +31,6 @@ require gnuradio4-jobs.inc
 EXTRA_OECMAKE += "-DGR_BUILD_PARALLEL_LEVEL=${@gr4_jobs(d, 8)}"
 
 CXXFLAGS += " -Wno-psabi"
-
-# gnuradio4Targets.cmake exports rungraph, grinfo and graphdoc as imported
-# targets (upstream 24db3f6) and checks that their files exist, so
-# find_package(gnuradio4) in blocks and control-plane fails unless the
-# programs are in the recipe-sysroot. Nothing runs them at build time.
-SYSROOT_DIRS:append:class-target = " ${bindir}"
 
 RDEPENDS:${PN}-dev += "magic-enum-dev vir-simd-dev"
 

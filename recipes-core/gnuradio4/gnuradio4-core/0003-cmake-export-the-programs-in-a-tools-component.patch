@@ -1,0 +1,117 @@
+From 0498338803ef9dfa5ec2e14f0a3cf5fea88a4995 Mon Sep 17 00:00:00 2001
+From: Philip Balister <philip@balister.org>
+Date: Sat, 5 Dec 2026 17:04:26 -0500
+Subject: [PATCH] cmake: export the programs in a tools component
+
+Since 24db3f6, graphdoc, rungraph and grinfo are in the gnuradio4Targets
+export set. The generated gnuradio4Targets.cmake checks that every
+imported file exists, so find_package(gnuradio4) now fails wherever the
+CMake files are installed without the programs:
+
+  The imported target "gnuradio4::graphdoc" references the file
+     ".../usr/bin/graphdoc"
+  but this file does not exist.
+
+That is the normal layout of a cross-compile sysroot (Yocto stages only
+the libraries, headers and CMake files of a dependency) and of
+distribution packages that split the programs from the -dev package.
+gnuradio4-blocks and gnuradio4-control-plane hit it when configuring
+against such a gnuradio4-core.
+
+Install the three programs in a separate gnuradio4ToolsTargets export,
+as gnuradio4PluginTargets already is, and have gnuradio4Config.cmake
+load it only for find_package(gnuradio4 COMPONENTS tools). A project
+that names gnuradio4::rungraph, gnuradio4::grinfo or gnuradio4::graphdoc
+asks for the component; everything else finds gnuradio4 as before.
+
+Assisted-by: Claude Opus 5.5
+Upstream-Status: Submitted [https://github.com/gnuradio/gnuradio4-core/pull/277]
+Signed-off-by: Philip Balister <philip@balister.org>
+---
+ CMakeLists.txt                 | 10 ++++++++++
+ cmake/gnuradio4Config.cmake.in | 12 ++++++++++++
+ tools/CMakeLists.txt           | 10 ++++++----
+ 3 files changed, 28 insertions(+), 4 deletions(-)
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index f90f69c9..0a3c0d66 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -716,6 +716,16 @@ gr_install_artifact(
+   DESTINATION "${GR_CMAKECONFIG_INSTALL_DIR}"
+   COMPONENT DEVELOP)
+ 
++# the installed programs, in their own file so find_package(gnuradio4) works where they are not installed
++if(TARGET graphdoc)
++  gr_install_artifact(
++    EXPORT gnuradio4ToolsTargets
++    FILE gnuradio4ToolsTargets.cmake
++    NAMESPACE gnuradio4::
++    DESTINATION "${GR_CMAKECONFIG_INSTALL_DIR}"
++    COMPONENT DEVELOP)
++endif()
++
+ if(TARGET gnuradio-plugin)
+   gr_install_artifact(
+     EXPORT gnuradio4PluginTargets
+diff --git a/cmake/gnuradio4Config.cmake.in b/cmake/gnuradio4Config.cmake.in
+index 59576dfe..d86321a0 100644
+--- a/cmake/gnuradio4Config.cmake.in
++++ b/cmake/gnuradio4Config.cmake.in
+@@ -60,4 +60,16 @@ include("${CMAKE_CURRENT_LIST_DIR}/GnuRadioTestHelpers.cmake")
+ # gr_install_artifact() and gr_install_runtime_dependencies(), so downstream installs share the GR 4 layout
+ include("${CMAKE_CURRENT_LIST_DIR}/GrInstall.cmake")
+ 
++# gnuradio4::graphdoc, gnuradio4::rungraph and gnuradio4::grinfo, for a project that asks for them with
++# find_package(gnuradio4 COMPONENTS tools). They are not loaded by default: the imported targets require the programs
++# to exist, and a cross-compile sysroot or a -dev package has the CMake files without them.
++if("tools" IN_LIST gnuradio4_FIND_COMPONENTS)
++  if(EXISTS "${CMAKE_CURRENT_LIST_DIR}/gnuradio4ToolsTargets.cmake")
++    include("${CMAKE_CURRENT_LIST_DIR}/gnuradio4ToolsTargets.cmake")
++    set(gnuradio4_tools_FOUND TRUE)
++  else()
++    set(gnuradio4_tools_FOUND FALSE)
++  endif()
++endif()
++
+ check_required_components(gnuradio4)
+diff --git a/tools/CMakeLists.txt b/tools/CMakeLists.txt
+index ba8266e2..2c194ea0 100644
+--- a/tools/CMakeLists.txt
++++ b/tools/CMakeLists.txt
+@@ -61,10 +61,12 @@ endif()
+ target_compile_definitions(graphdoc PRIVATE GR_TOOLS_INSTALLED_PLUGIN_DIRECTORY="${GR_INSTALLED_PLUGIN_DIRECTORY}")
+ set_target_properties(graphdoc PROPERTIES INSTALL_RPATH "${GR_TOOLS_INSTALL_RPATH}")
+ # exported, so a downstream project names the installed tools as gnuradio4::graphdoc, gnuradio4::rungraph and
+-# gnuradio4::grinfo instead of searching the prefix for them
++# gnuradio4::grinfo instead of searching the prefix for them. They go in their own export set, which
++# find_package(gnuradio4 COMPONENTS tools) loads: an imported target makes find_package() fail when its file is missing,
++# and the programs are often absent where the CMake files are present (a cross-compile sysroot, a -dev package).
+ gr_install_artifact(
+   TARGETS graphdoc
+-  EXPORT gnuradio4Targets
++  EXPORT gnuradio4ToolsTargets
+   COMPONENT CORE)
+ 
+ # rungraph, the program over gnuradio-rungraph
+@@ -77,7 +79,7 @@ if(GR_ENABLE_BLOCK_REGISTRY)
+   set_target_properties(rungraph PROPERTIES INSTALL_RPATH "${GR_TOOLS_INSTALL_RPATH}")
+   gr_install_artifact(
+     TARGETS rungraph
+-    EXPORT gnuradio4Targets
++    EXPORT gnuradio4ToolsTargets
+     COMPONENT CORE)
+ endif()
+ 
+@@ -99,7 +101,7 @@ if(GR_ENABLE_BLOCK_REGISTRY)
+   set_target_properties(grinfo PROPERTIES INSTALL_RPATH "${GR_TOOLS_INSTALL_RPATH}")
+   gr_install_artifact(
+     TARGETS grinfo
+-    EXPORT gnuradio4Targets
++    EXPORT gnuradio4ToolsTargets
+     COMPONENT CORE)
+ endif()
+ 
+-- 
+2.56.1
+
