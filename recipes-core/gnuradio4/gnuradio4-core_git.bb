@@ -10,7 +10,7 @@ SRC_URI = "git://github.com/gnuradio/gnuradio4-core.git;protocol=https;branch=ma
 
 # Modify these as desired
 PV = "1.0+git"
-SRCREV = "4cdc8ed8abfe55ca59600ecc25d3e97d75a3a884"
+SRCREV = "f45165ccccb715f07e66893ffe0d3d579a6f4159"
 
 # NOTE: unable to map the following CMake package dependencies: TBB ut httplib Python3
 inherit cmake pkgconfig ptest
