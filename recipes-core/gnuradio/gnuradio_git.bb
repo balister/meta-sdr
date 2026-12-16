@@ -218,7 +218,7 @@ PV = "3.11.0.0+git"
 
 FILESPATHPKG:prepend = "gnuradio-git:"
 
-SRCREV = "5aa3fee2ffba20854ac2f61191b30914dd9b002c"
+SRCREV = "651667e0ebfcf005ee8ef33903ac7eb6781ee573"
 
 # Make it easy to test against branches
 GIT_BRANCH = "main"
