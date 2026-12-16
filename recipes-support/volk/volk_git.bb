@@ -28,7 +28,7 @@ SRC_URI:append:zynqmp-zcu104-sdt-full = " file://volk_config"
 
 SRCREV_volk = "a22b6deb6af4425156b8f882c53fa907cd4a8fe4"
 # v0.11.0, the version upstream volk fetches with FetchContent
-SRCREV_cpu-features = "81d13c49649f0714dd41fb56bb246398b6584085"
+SRCREV_cpu-features = "4814778e45acc394b37ca0837441ad32a2305bb1"
 SRCREV_FORMAT = "volk"
 
 # volk no longer has a cpu_features submodule; point FetchContent at our copy.
