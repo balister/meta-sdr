@@ -14,7 +14,7 @@ SRC_URI = "git://github.com/gnuradio/gnuradio4-control-plane.git;protocol=https;
 
 # Modify these as desired
 PV = "1.0+git"
-SRCREV = "4714e537eb7f51f5ef8eb497fa30d4393299c623"
+SRCREV = "9dd94f581474f00007470899c50f535d3b70d0aa"
 
 DEPENDS = "zlib boost gnuradio4-core cpp-httplib nlohmann-json"
 

@@ -20,7 +20,7 @@ HOMEPAGE = "https://github.com/gnuradio/gnuradio4-studio"
 #   node_modules/source-map-js/LICENSE          -> BSD-3-Clause
 #   node_modules/vite/LICENSE.md                -> MIT
 #   (plus several nested node_modules/*/LICENSE, see LICENSE:${PN}-* below)
-LICENSE = "0BSD AND Apache-2.0 AND BSD-3-Clause AND CC-BY-4.0 AND GPL-3.0-only AND ISC AND MIT AND OFL-1.1"
+LICENSE = "0BSD & Apache-2.0 & BSD-3-Clause & CC-BY-4.0 & GPL-3.0-only & ISC & MIT & OFL-1.1"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=d32239bcb673463ab874e80d47fae504 \
                     file://blocks/LICENSE;md5=dca174369926f2d6038aaf9ee5698d26 \
                     file://public/fonts/LICENSE-Inter.txt;md5=082d8cc7db39783f598b7eda8c911f9d \
@@ -205,7 +205,7 @@ SRC_URI = "git://github.com/gnuradio/gnuradio4-studio.git;protocol=https;branch=
            "
 
 PV = "0.1.0+git"
-SRCREV = "c7f11b094ea31a9e4eae9628b235af99c1168e45"
+SRCREV = "33834227026303da8066186444eedd9c2fa431e9"
 
 inherit npm
 
@@ -271,7 +271,7 @@ LICENSE:${PN}-braces = "MIT"
 LICENSE:${PN}-browserslist = "MIT"
 LICENSE:${PN}-camelcase-css = "MIT"
 LICENSE:${PN}-caniuse-lite = "CC-BY-4.0"
-LICENSE:${PN}-chokidar = "ISC AND MIT"
+LICENSE:${PN}-chokidar = "ISC & MIT"
 LICENSE:${PN}-chokidar-glob-parent = "ISC"
 LICENSE:${PN}-classcat = "MIT"
 LICENSE:${PN}-commander = "MIT"
@@ -294,7 +294,7 @@ LICENSE:${PN}-electron-to-chromium = "ISC"
 LICENSE:${PN}-es-errors = "MIT"
 LICENSE:${PN}-esbuild = "MIT"
 LICENSE:${PN}-escalade = "MIT"
-LICENSE:${PN}-fast-glob = "ISC AND MIT"
+LICENSE:${PN}-fast-glob = "ISC & MIT"
 LICENSE:${PN}-fast-glob-glob-parent = "ISC"
 LICENSE:${PN}-fastq = "ISC"
 LICENSE:${PN}-fill-range = "MIT"
@@ -375,7 +375,7 @@ LICENSE:${PN}-vite-picomatch = "MIT"
 LICENSE:${PN}-yallist = "ISC"
 LICENSE:${PN}-zod = "MIT"
 LICENSE:${PN}-zustand = "MIT"
-LICENSE:${PN} = "GPL-3.0-only AND MIT AND OFL-1.1"
+LICENSE:${PN} = "GPL-3.0-only & MIT & OFL-1.1"
 
 NPM_INSTALL_DEV = "1"
 

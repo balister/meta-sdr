@@ -1,6 +1,6 @@
 SUMMARY = "The Vector Optimized Library of Kernels"
 HOMEPAGE = "http://libvolk.org"
-LICENSE = "LGPL-3.0-only AND Apache-2.0"
+LICENSE = "LGPL-3.0-only & Apache-2.0"
 LIC_FILES_CHKSUM = "file://COPYING;md5=3000208d539ec061b899bce1d9ce9404 \
                     file://cpu_features/LICENSE;md5=31a8379f6fe09baf921e654832ac5700 \
                    "
