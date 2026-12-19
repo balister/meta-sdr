@@ -14,7 +14,7 @@ SRC_URI = "git://github.com/gnuradio/gnuradio4-blocks.git;protocol=https;branch=
 
 # Modify these as desired
 PV = "1.0+git"
-SRCREV = "d2b1e17194247590113e79b00af8c8e2963e3990"
+SRCREV = "6219a25dd67c2fbe1fcd5baecc3021b2474843d6"
 
 # NOTE: unable to map the following CMake package dependencies: ut SoapySDR httplib gnuradio4 GnuRadioBlockLib
 inherit cmake pkgconfig ptest
@@ -38,6 +38,12 @@ EXTRA_OECMAKE += "-DENABLE_TESTING=${@bb.utils.contains('DISTRO_FEATURES', 'ptes
 # already set. do_install_ptest turns the registered cases into a list
 # run-ptest runs.
 EXTRA_OECMAKE += "-D_rungraph=${bindir}/rungraph"
+
+# wrynose's GCC 15 reports a null-pointer dereference in
+# qa_algorithm_Autocorrelation.cpp that can't happen (the vector it reads
+# was copied from a span checked to be non-empty), and upstream builds with
+# -Werror. Keep it a warning.
+CXXFLAGS:append = " -Wno-error=null-dereference"
 
 # Upstream caps ninja with its own job pools to bound peak memory, and
 # ignores PARALLEL_MAKE: compile_pool (GR_BUILD_PARALLEL_LEVEL, default 4)
