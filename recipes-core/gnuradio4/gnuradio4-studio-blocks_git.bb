@@ -14,7 +14,7 @@ SRC_URI = "git://github.com/gnuradio/gnuradio4-studio.git;protocol=https;branch=
            "
 
 PV = "0.1.0+git"
-SRCREV = "c7f11b094ea31a9e4eae9628b235af99c1168e45"
+SRCREV = "33834227026303da8066186444eedd9c2fa431e9"
 
 S = "${UNPACKDIR}/blocks"
 
