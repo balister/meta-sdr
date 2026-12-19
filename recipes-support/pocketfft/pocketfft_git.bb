@@ -12,8 +12,8 @@ PV = "0.1.0+git"
 SRCREV = "4d865cba24359b05b37da4e75aee24498c3b78e7"
 
 # Header only: nothing to configure or compile.
-do_configure[noexec] = "1"
-do_compile[noexec] = "1"
+do_configure[noexec] = True
+do_compile[noexec] = True
 
 do_install() {
     install -d ${D}${includedir}
