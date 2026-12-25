@@ -8,13 +8,12 @@ LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=9547a0c375a0c21052f9ea55d9b4c604"
 
 SRC_URI = "git://github.com/gnuradio/gnuradio4-control-plane.git;protocol=https;branch=main \
-           file://0001-test-list-the-gtest-cases-at-test-time-in-a-cross-bu.patch \
            file://run-ptest \
            "
 
 # Modify these as desired
 PV = "1.0+git"
-SRCREV = "7080cf1ff79c9e3187e007ab4175eb0d098fb277"
+SRCREV = "1eddf8eaab0cb3e0ca1929c54785acb154257800"
 
 DEPENDS = "zlib boost gnuradio4-core cpp-httplib nlohmann-json"
 
